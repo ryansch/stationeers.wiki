@@ -116,11 +116,6 @@ COMMIT
 # Allow ICMP
 -A INPUT -p icmpv6 -j ACCEPT
 
-# Allow HTTP and HTTPS connections from anywhere
-# (the normal ports for web servers).
-#-A INPUT -p tcp --dport 80 -m state --state NEW -j ACCEPT
-#-A INPUT -p tcp --dport 443 -m state --state NEW -j ACCEPT
-
 # Allow inbound traffic from established connections.
 -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
