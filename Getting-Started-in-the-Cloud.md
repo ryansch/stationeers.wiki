@@ -50,3 +50,47 @@ MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@op
 ```sh
 sudo systemctl restart sshd
 ```
+
+11. Add firewall.
+- Edit `/etc/iptables/rules.v4`
+```
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+COMMIT
+
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:DOCKER-USER - [0:0]
+:icmp-routing -
+:logdrop-0 -
+-A DOCKER-USER -j RETURN
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -i eth0 -p tcp --dport 22 -j ACCEPT
+-A INPUT -p udp --sport 67 --dport 68 -j ACCEPT
+-A INPUT -i eth0 -p tcp --dport 80 -j ACCEPT
+-A INPUT -i eth0 -p tcp --dport 443 -j ACCEPT
+-A INPUT -i eth0 -p udp --dport 27015 -j ACCEPT
+-A INPUT -i eth0 -p udp --dport 27500 -j ACCEPT
+# Allow incoming Longview connections from longview.linode.com (if using linode)
+-A INPUT -s 96.126.119.66 -m state --state NEW -j ACCEPT
+# Allow incoming NodeBalancer connections (if using linode)
+-A INPUT -s 192.168.255.0/24 -m state --state NEW -j ACCEPT
+-A INPUT -p icmp -j icmp-routing
+-A INPUT -i eth0 -j logdrop-0
+
+-A FORWARD -i eth0 -j logdrop-0
+
+-A icmp-routing -p icmp --icmp-type 3 -j ACCEPT
+-A icmp-routing -p icmp --icmp-type 11 -j ACCEPT
+-A icmp-routing -p icmp --icmp-type 12 -j ACCEPT
+
+-A logdrop-0 -m limit --limit 1/second -j LOG
+-A logdrop-0 -j DROP
+COMMIT
+```
