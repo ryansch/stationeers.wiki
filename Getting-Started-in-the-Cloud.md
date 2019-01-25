@@ -192,3 +192,11 @@ sudo systemctl start stationeers
 ```
 
 You can now visit portainer at the domain you configured.  It will be secured with https/tls.
+
+Upgrading stationeers is as simple as:
+```sh
+cd /opt/stationeers
+docker-compose down
+docker-compose pull
+docker-compose up -d
+```
