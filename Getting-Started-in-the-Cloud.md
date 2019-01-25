@@ -134,3 +134,41 @@ COMMIT
 
 COMMIT
 ```
+
+12. Reboot!
+
+13. Install docker.
+```sh
+sudo apt-get -y install \
+     apt-transport-https \
+     ca-certificates \
+     curl \
+     gnupg2 \
+     software-properties-common
+curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -
+sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/debian \
+   $(lsb_release -cs) \
+   stable"
+sudo apt-get update
+sudo apt-get -y install docker-ce
+```
+
+14. Install docker-compose.
+```sh
+export COMPOSE_VERSION=1.23.2
+sudo curl -L https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+sudo adduser <user> docker
+```
+
+15. Install stationeers.
+```sh
+sudo mkdir /opt/stationeers
+cd /opt/stationeers
+sudo wget https://raw.githubusercontent.com/ryansch/stationeers/master/docker-compose.yml
+sudo wget https://raw.githubusercontent.com/ryansch/stationeers/master/stationeers.service
+sudo systemctl enable /opt/stationeers/stationeers.service
+docker pull ryansch/stationeers:latest
+sudo systemctl start stationeers
+```
