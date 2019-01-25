@@ -164,7 +164,7 @@ sudo adduser <user> docker
 
 15. Install stationeers.
 ```sh
-sudo mkdir /opt/stationeers
+sudo mkdir -p /opt/stationeers/stationeers
 cd /opt/stationeers
 sudo wget https://raw.githubusercontent.com/ryansch/stationeers/master/docker-compose.yml
 sudo wget https://raw.githubusercontent.com/ryansch/stationeers/master/stationeers.service
