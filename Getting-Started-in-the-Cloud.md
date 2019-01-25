@@ -190,3 +190,5 @@ chmod 600 acme.json
 ```sh
 sudo systemctl start stationeers
 ```
+
+You can now visit portainer at the domain you configured.  It will be secured with https/tls.
