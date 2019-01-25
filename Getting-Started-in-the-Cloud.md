@@ -32,7 +32,7 @@ adduser me sudo
 
 9. Update `/etc/ssh/sshd_config`:
 - Change `PermitRootLogin` to `no`
-- Change `PasswordAuthentication` to `no
+- Change `PasswordAuthentication` to `no`
 - Add `UseDNS no`
 - Optionally add the following block to further secure ssh:
 ```
