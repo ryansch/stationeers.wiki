@@ -170,5 +170,23 @@ sudo wget https://raw.githubusercontent.com/ryansch/stationeers/master/docker-co
 sudo wget https://raw.githubusercontent.com/ryansch/stationeers/master/stationeers.service
 sudo systemctl enable /opt/stationeers/stationeers.service
 docker pull ryansch/stationeers:latest
+```
+
+16. Set up traefik
+```sh
+# Generate Password
+docker run -it --rm httpd:alpine htpasswd -Bn stationeers
+# Replace password line in traefik.toml with output from previous command
+
+# Create blank acme config
+touch acme.json
+chmod 600 acme.json
+```
+
+17. Edit config:
+- Search through both docker-compose.yml and traefik.toml for the word `CHANGEME`.  Change all instances of it.
+
+18. Start it up!
+```sh
 sudo systemctl start stationeers
 ```
